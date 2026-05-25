@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Aura Café & Bistro - QR Menu</title>
+    <!-- Google Fonts: Playfair Display for headings, Outfit for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Backdrop blur decorative circles -->
+    <div class="bg-blur-circle circle-1"></div>
+    <div class="bg-blur-circle circle-2"></div>
+    <div class="bg-blur-circle circle-3"></div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Top Action Bar -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <span class="wifi-badge" id="wifi-badge">
+                    <i class="fa-solid fa-wifi"></i> <span>WiFi: LAura_Guest (Pass: laura2026)</span>
+                </span>
+            </div>
+            <div class="nav-right">
+                <!-- Language Toggle -->
+                <button class="icon-btn" id="lang-toggle" aria-label="Switch Language">
+                    <span class="lang-text">EN</span>
+                </button>
+                <!-- Theme Toggle -->
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Brand Hero Section -->
+        <section class="hero-section">
+            <div class="hero-image-overlay"></div>
+            <div class="hero-content">
+                <div class="brand-logo-container">
+                    <span class="brand-logo-letter">L'A</span>
+                </div>
+                <h1 class="brand-title" data-tr="L'Aura Café & Bistro" data-en="L'Aura Café & Bistro">L'Aura Café & Bistro</h1>
+                <p class="brand-subtitle" data-tr="Duyularınızı şımartan eşsiz lezzetler" data-en="Exquisite tastes to pamper your senses">Duyularınızı şımartan eşsiz lezzetler</p>
+                <div class="brand-tags">
+                    <span class="brand-tag"><i class="fa-solid fa-circle-check"></i> <span data-tr="Hijyenik" data-en="Hygienic">Hijyenik</span></span>
+                    <span class="brand-tag"><i class="fa-solid fa-seedling"></i> <span data-tr="Vegan Seçenekler" data-en="Vegan Options">Vegan Options</span></span>
+                    <span class="brand-tag"><i class="fa-solid fa-bolt"></i> <span data-tr="Taze & Günlük" data-en="Fresh & Daily">Fresh & Daily</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Area -->
+        <section class="filter-sticky-container">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="menu-search" placeholder="Lezzet ara..." data-tr-placeholder="Lezzet ara..." data-en-placeholder="Search flavor...">
+                <button class="search-clear-btn" id="search-clear" aria-label="Clear Search">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Categories Horizontal Slider -->
+            <nav class="categories-bar">
+                <button class="category-btn active" data-category="all">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span data-tr="Hepsi" data-en="All">Hepsi</span>
+                </button>
+                <button class="category-btn" data-category="coffees">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <span data-tr="Kahveler" data-en="Coffees">Kahveler</span>
+                </button>
+                <button class="category-btn" data-category="teas">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span data-tr="Çaylar" data-en="Teas">Çaylar</span>
+                </button>
+                <button class="category-btn" data-category="desserts">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span data-tr="Tatlılar" data-en="Desserts">Tatlılar</span>
+                </button>
+                <button class="category-btn" data-category="sandwiches">
+                    <i class="fa-solid fa-bread-slice"></i>
+                    <span data-tr="Sandviçler" data-en="Sandwiches">Sandviçler</span>
+                </button>
+            </nav>
+        </section>
+
+        <!-- Menu Gallery -->
+        <main class="menu-gallery-container">
+            <!-- Dynamic menu items will be injected here by app.js -->
+            <div class="menu-grid" id="menu-items-grid"></div>
+            
+            <!-- Empty state for search/filters -->
+            <div class="empty-state hidden" id="empty-state-view">
+                <i class="fa-regular fa-face-frown empty-icon"></i>
+                <h3 data-tr="Sonuç Bulunamadı" data-en="No Results Found">Sonuç Bulunamadı</h3>
+                <p data-tr="Aramanızla eşleşen bir ürün bulamadık." data-en="We couldn't find an item matching your search.">Aramanızla eşleşen bir ürün bulamadık.</p>
+            </div>
+        </main>
+
+        <!-- Café Footer Details -->
+        <footer class="main-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-logo">L'Aura</div>
+            <p class="footer-desc" data-tr="En taze kahve çekirdekleri ve el yapımı özel tatlılarımızla her gün 08:00 - 23:00 saatleri arasında hizmetinizdeyiz." data-en="Serving you everyday from 08:00 to 23:00 with the freshest coffee beans and handmade signature desserts.">
+                En taze kahve çekirdekleri ve el yapımı özel tatlılarımızla her gün 08:00 - 23:00 saatleri arasında hizmetinizdeyiz.
+            </p>
+            
+            <!-- Contact & WiFi Info -->
+            <div class="footer-info-grid">
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h4 data-tr="Adres" data-en="Address">Adres</h4>
+                    <p>Nişantaşı, Valikonak Cd. No:42, Şişli/İstanbul</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <h4 data-tr="İletişim" data-en="Contact">İletişim</h4>
+                    <p>+90 (212) 555 42 42</p>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="social-links">
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-icon" aria-label="Foursquare"><i class="fa-brands fa-foursquare"></i></a>
+                <a href="#" class="social-icon" aria-label="Tripadvisor"><i class="fa-brands fa-tripadvisor"></i></a>
+            </div>
+
+            <p class="copyright">
+                &copy; 2026 L'Aura Café & Bistro. All rights reserved. <br>
+                <span data-tr="QR menümüzü arkadaşlarınızla paylaşın!" data-en="Share our QR menu with your friends!">QR menümüzü arkadaşlarınızla paylaşın!</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Floating Cart/Order Button -->
+    <div class="floating-cart-btn" id="floating-cart">
+        <div class="cart-btn-content">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-badge hidden" id="cart-badge-count">0</span>
+        </div>
+        <span class="cart-btn-label" data-tr="Sipariş Taslağı" data-en="Order Draft">Sipariş Taslağı</span>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div class="modal-overlay hidden" id="detail-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="modal-close" aria-label="Close details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-image-container">
+                <img src="" alt="" id="modal-item-img">
+                <div class="modal-tags" id="modal-item-tags">
+                    <!-- Dynamic badges (e.g. Vegan, Spicy) -->
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-header-row">
+                    <h2 class="modal-title" id="modal-item-name">Ürün İsmi</h2>
+                    <span class="modal-price" id="modal-item-price">0.00 ₺</span>
+                </div>
+                <p class="modal-description" id="modal-item-description">Açıklama</p>
+                
+                <!-- Nutrition & Specs Info -->
+                <div class="modal-spec-grid" id="modal-item-specs">
+                    <!-- Calories, Preparation Time, Sugar content etc -->
+                </div>
+
+                <!-- Customization Form -->
+                <div class="modal-customization-section" id="modal-customization">
+                    <h3 data-tr="Tercihleriniz" data-en="Your Preferences">Tercihleriniz</h3>
+                    <div class="custom-options-container" id="custom-options-list">
+                        <!-- Dynamic checkboxes / radios (e.g. Milk type, Extra syrup, Sauce selection) -->
+                    </div>
+                </div>
+
+                <!-- Notes input -->
+                <div class="modal-note-section">
+                    <label for="item-customer-note" data-tr="Özel İstek / Not" data-en="Special Note / Request">Özel İstek / Not</label>
+                    <textarea id="item-customer-note" rows="2" placeholder="Örn: Kahve kafeinsiz olsun, tatlıya tarçın serpmeyin..." data-tr-placeholder="Örn: Kahve kafeinsiz olsun, tatlıya tarçın serpmeyin..." data-en-placeholder="e.g. Decaf coffee, no cinnamon on dessert..."></textarea>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <!-- Quantity selector -->
+                <div class="quantity-selector">
+                    <button class="qty-btn minus" id="modal-qty-minus"><i class="fa-solid fa-minus"></i></button>
+                    <span class="qty-number" id="modal-qty-number">1</span>
+                    <button class="qty-btn plus" id="modal-qty-plus"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <!-- Action Button -->
+                <button class="add-to-order-btn" id="modal-add-to-cart-btn">
+                    <span data-tr="Taslağa Ekle" data-en="Add to Draft">Taslağa Ekle</span>
+                    <span class="btn-subtotal" id="modal-btn-subtotal">0.00 ₺</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Draft / Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <div class="drawer-title-group">
+                <i class="fa-solid fa-basket-shopping drawer-icon"></i>
+                <div>
+                    <h2 data-tr="Sipariş Taslağınız" data-en="Your Order Draft">Sipariş Taslağınız</h2>
+                    <p class="drawer-subtitle" id="drawer-item-count-sub">0 ürün seçildi</p>
+                </div>
+            </div>
+            <button class="drawer-close-btn" id="drawer-close" aria-label="Close order draft">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Content -->
+        <div class="drawer-content">
+            <!-- Empty Cart State -->
+            <div class="drawer-empty-state" id="drawer-empty">
+                <i class="fa-solid fa-mug-hot empty-drawer-icon"></i>
+                <h4 data-tr="Taslağınız Boş" data-en="Your Draft is Empty">Taslağınız Boş</h4>
+                <p data-tr="Menüden lezzetli ürünleri seçip taslağınıza ekleyebilirsiniz." data-en-placeholder="You can select delicious items from the menu and add them to your draft.">Menüden lezzetli ürünleri seçip taslağınıza ekleyebilirsiniz.</p>
+            </div>
+
+            <!-- Cart Items List -->
+            <div class="cart-items-list hidden" id="cart-items-list">
+                <!-- Dynamically generated list elements -->
+            </div>
+
+            <!-- Order Summary Details -->
+            <div class="cart-summary-card hidden" id="cart-summary-section">
+                <div class="summary-row">
+                    <span data-tr="Ara Toplam" data-en="Subtotal">Ara Toplam</span>
+                    <span id="summary-subtotal">0.00 ₺</span>
+                </div>
+                <div class="summary-row service-row">
+                    <span>
+                        <span data-tr="Hizmet Bedeli" data-en="Service Charge">Hizmet Bedeli</span>
+                        <i class="fa-solid fa-circle-info tooltip-icon" title="Hizmet bedeli eklenmemiştir. Müessesemizde servis ücreti %0'dır."></i>
+                    </span>
+                    <span>0.00 ₺</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row total-row">
+                    <span data-tr="Toplam Tutar" data-en="Total Amount">Toplam Tutar</span>
+                    <span id="summary-total">0.00 ₺</span>
+                </div>
+            </div>
+
+            <!-- Café Waiter / Table Info -->
+            <div class="drawer-table-info hidden" id="drawer-table-section">
+                <div class="table-input-group">
+                    <label for="table-number-input">
+                        <i class="fa-solid fa-chair"></i>
+                        <span data-tr="Masa Numaranız (Opsiyonel)" data-en="Masa Numaranız (Opsiyonel)">Masa Numaranız (Opsiyonel)</span>
+                    </label>
+                    <input type="number" id="table-number-input" placeholder="Masa No (Örn: 5)" min="1" max="100">
+                </div>
+                <div class="drawer-alert-banner">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p data-tr="Bu sepet bir taslaktır. Siparişinizi kesinleştirmek için butona tıklayıp garsona gösteriniz." data-en="This cart is a draft. To finalize your order, click the button and show it to your waiter.">Bu sepet bir taslaktır. Siparişinizi kesinleştirmek için butona tıklayıp garsona gösteriniz.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="drawer-footer hidden" id="drawer-footer-section">
+            <button class="clear-all-btn" id="drawer-clear-all">
+                <i class="fa-regular fa-trash-can"></i>
+                <span data-tr="Taslağı Temizle" data-en="Clear Draft">Taslağı Temizle</span>
+            </button>
+            <button class="checkout-btn" id="drawer-submit-btn">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span data-tr="Siparişi Garsona İlet" data-en="Send Order to Waiter">Siparişi Garsona İlet</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-notification hidden" id="toast-notif">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span class="toast-message" id="toast-msg">Ürün eklendi!</span>
+    </div>
+
+    <!-- Main JavaScript App -->
+    <script src="app.js"></script>
+</body>
+</html>
