@@ -1137,6 +1137,9 @@ function toggleCartDrawer(open) {
 // Toast Notification
 // -------------------------------------------------------------
 
+let toastTimeout1;
+let toastTimeout2;
+
 function showToast(message, type = "success") {
     elements.toastMsg.textContent = message;
     
@@ -1157,10 +1160,13 @@ function showToast(message, type = "success") {
     elements.toastNotif.offsetWidth;
     elements.toastNotif.classList.add("active");
 
-    setTimeout(() => {
+    clearTimeout(toastTimeout1);
+    clearTimeout(toastTimeout2);
+
+    toastTimeout1 = setTimeout(() => {
         elements.toastNotif.classList.remove("active");
-        setTimeout(() => elements.toastNotif.classList.add("hidden"), 300);
-    }, 2500);
+        toastTimeout2 = setTimeout(() => elements.toastNotif.classList.add("hidden"), 300);
+    }, 2000);
 }
 
 // -------------------------------------------------------------
